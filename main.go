@@ -13,7 +13,6 @@ const (
 
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
-	// ваш код здесь
 
     if size <=0 {
         return []int{}
@@ -33,10 +32,10 @@ func generateRandomElements(size int) []int {
 
 }
 
-// maximum returns the maximum number of elements.
-//func maximum(data []int) int {
-	// ваш код здесь
-//}
+//maximum returns the maximum number of elements.
+func maximum(data []int) int {
+:
+}
 
 // maxChunks returns the maximum number of elements in a chunks.
 //func maxChunks(data []int) int {
