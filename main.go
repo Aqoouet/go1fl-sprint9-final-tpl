@@ -12,11 +12,6 @@ const (
 	CHUNKS = 8
 )
 
-type SafeSlice struct {
-    mu sync.Mutex
-    slice []int
-}
-
 
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
