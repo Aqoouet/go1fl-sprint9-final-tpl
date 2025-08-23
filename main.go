@@ -17,13 +17,6 @@ type SafeSlice struct {
     slice []int
 }
 
-// safe append operation for adding of maximum per chunk
-func (s *SafeSlice) Append (val int) {
-    s.mu.Lock()
-    defer s.mu.Unlock()
-    s.slice = append(s.slice, val)
-}
-
 
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
@@ -75,7 +68,7 @@ func maxChunks(data []int) int {
 
     var wg sync.WaitGroup
     chunkSize := len(data) / CHUNKS
-    maximums := SafeSlice{}
+    maximums := [CHUNKS]int{}
 
     for i := 0; i < CHUNKS; i++ {
         wg.Add(1)
@@ -90,15 +83,15 @@ func maxChunks(data []int) int {
             }
             
             if start < len(data) {
-                localMax := maximum(data[start:end])
-                maximums.Append(localMax)
+                maximums[chunkIndex] = maximum(data[start:end])
             }
+
         }(i)
     }
 
     wg.Wait()
 
-    return maximum(maximums.slice)
+    return maximum(maximums[:])
 }
 
 func main() {

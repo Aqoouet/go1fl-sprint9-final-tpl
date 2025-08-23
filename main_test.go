@@ -29,7 +29,10 @@ func TestMaximum(t *testing.T) {
         maxElm int} {
             {[]int{},0},
             {[]int{45}, 45},
-            {[]int{-5,0, 43,4}, 43},
+            {[]int{0, 43,4}, 43},
+            {nil,0},
+            {[]int{9,5,78,0,1,9,4,11},78},
+            {[]int{9,5,78,0,1,9,4,11,0,43,4},78},
         }
 
         for _, test := range tests {
